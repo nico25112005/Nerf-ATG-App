@@ -35,10 +35,12 @@ public class PersistentMainManager : MonoBehaviour
         
     }
 
-    private void OnApplicationQuit()
+    private void OnApplicationPause(bool pause)
     {
-        if(gameModel.gameInfo != null)
-            tcpClientService.Send(ITcpClientService.Connections.Server, new QuitGame(playerModel.Id.ToString(), PacketAction.Generic));
-        tcpClientService.CloseAll();
+        if (pause)
+        {
+            tcpClientService.CloseAll();
+            Application.Quit();
+        }
     }
 }

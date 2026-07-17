@@ -56,6 +56,7 @@ namespace Assets.Scripts.Presenter
 
         private void ConnectionChanged(object sender, bool connected)
         {
+            UnityEngine.Debug.LogWarning("ConnectionChanged: " + connected);
             if ((ITcpClientService.Connections)sender == ITcpClientService.Connections.Server)
             {
                 if (connected == true)

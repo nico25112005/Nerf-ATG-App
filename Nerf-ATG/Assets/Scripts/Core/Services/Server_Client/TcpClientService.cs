@@ -14,7 +14,6 @@ internal class TcpClientService : ITcpClientService
         public NetworkStream Stream;
         public CancellationTokenSource Cancellation;
         public object SendLock = new();
-
     }
 
     private readonly Dictionary<ITcpClientService.Connections, ConnectionData> connections = new();
