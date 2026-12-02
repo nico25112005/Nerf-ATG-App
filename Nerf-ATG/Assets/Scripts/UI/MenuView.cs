@@ -54,6 +54,11 @@ public class MenuView : MonoBehaviour, IMenuView
         }
     }
 
+    public void ShowToastMessage(string message, string icon)
+    {
+        ToastNotification.Show(message, icon);
+    }
+
     // buttons
 
     public void Connect()

@@ -5,10 +5,9 @@ using System.Text;
 using System.Threading.Tasks;
 
 
-public interface ISelectGameView
+public interface ISelectGameView : IGenericView
 {
     void UpdateGameList(GameInfo gameInfo);
-    void ShowToastMessage(string message, string icon);
     void LoadNextScene();
 }
 

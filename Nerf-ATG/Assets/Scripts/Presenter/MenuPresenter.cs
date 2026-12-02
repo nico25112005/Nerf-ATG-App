@@ -1,4 +1,5 @@
 using Game;
+using System;
 using System.Collections.Generic;
 
 public class MenuPresenter
@@ -36,7 +37,15 @@ public class MenuPresenter
     public void ConnectToServer(string name)
     {
         playerModel.Name = name;
-        tcpClientService.Connect(ITcpClientService.Connections.Server, Settings.ServerIP, Settings.ServerPort);
+
+        try
+        {
+            tcpClientService.Connect(ITcpClientService.Connections.Server, Settings.ServerIP, Settings.ServerPort);
+        }
+        catch(Exception ex)
+        {
+            view.ShowToastMessage(ex.Message, "error");
+        }
 
     }
 

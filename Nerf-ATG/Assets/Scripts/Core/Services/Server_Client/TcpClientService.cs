@@ -28,26 +28,19 @@ internal class TcpClientService : ITcpClientService
             throw new Exception("Already Connected");
         }
 
-        try
-        {
-            var client = new TcpClient();
-            client.Connect(ip, port);
-            var stream = client.GetStream();
-            var cts = new CancellationTokenSource();
+        var client = new TcpClient();
+        client.Connect(ip, port);
+        var stream = client.GetStream();
+        var cts = new CancellationTokenSource();
 
-            connections[connectionId] = new ConnectionData
-            {
-                Client = client,
-                Stream = stream,
-                Cancellation = cts
-            };
-            ConnectionStatusChanged?.Invoke(connectionId, true);
-            Task.Run(() => ReceiveMessages(connectionId, cts.Token));
-        }
-        catch (Exception)
+        connections[connectionId] = new ConnectionData
         {
-            // Fehlerbehandlung nach Bedarf
-        }
+            Client = client,
+            Stream = stream,
+            Cancellation = cts
+        };
+        ConnectionStatusChanged?.Invoke(connectionId, true);
+        Task.Run(() => ReceiveMessages(connectionId, cts.Token));
     }
 
     public void Send(ITcpClientService.Connections connectionId, Packet<PacketType> packet)

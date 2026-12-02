@@ -1,6 +1,6 @@
 ﻿using Game.Enums;
 
-public interface IGameView
+public interface IGameView : IGenericView
 {
     void UpdateHealthBar(byte health, byte maxHealth);
     void UpdateAmmoBar(WeaponType weaponType, byte ammo);
@@ -9,7 +9,6 @@ public interface IGameView
     void DeactivateInformationPanel();
     void SetBaseInformationText(string text);
     void SetBaseLocationButtonVisable();
-    void ShowToastMessage(string message, string icon);
     void StartSendingPlayerStatus();
     void StopSendingPlayerStatus();
 

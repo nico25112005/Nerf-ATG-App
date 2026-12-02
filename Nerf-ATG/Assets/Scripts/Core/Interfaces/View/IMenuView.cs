@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 
-public interface IMenuView
+public interface IMenuView : IGenericView
 {
     void UpdateBlasterList(List<string> blasters);
     void LoadNextScene();
